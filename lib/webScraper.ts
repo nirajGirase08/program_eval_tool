@@ -313,22 +313,29 @@ async function scrapeCompetitor(
 
     // Fetch page content
     let pageContent = '';
-    
+    let fetchMethod = 'none';
+
     try {
+      console.log(`[SCRAPER] Attempting HTTP fetch for ${institution}...`);
       const response = await fetch(url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         }
       });
-      
+
+      console.log(`[SCRAPER] HTTP Status: ${response.status} ${response.statusText}`);
+
       if (response.ok) {
         pageContent = await response.text();
+        fetchMethod = 'fetch';
+        console.log(`[SCRAPER] ✅ Successfully fetched ${pageContent.length} chars via HTTP`);
       } else {
         throw new Error(`HTTP ${response.status}`);
       }
     } catch (fetchError) {
-      console.log(`[SCRAPER] Fetch failed for ${institution}, trying Playwright...`);
-      
+      console.log(`[SCRAPER] ❌ Fetch failed for ${institution}: ${fetchError instanceof Error ? fetchError.message : 'Unknown'}`);
+      console.log(`[SCRAPER] Trying Playwright fallback...`);
+
       // Fallback to Playwright for JS-heavy sites
       if (browser) {
         const page = await browser.newPage();
@@ -336,20 +343,36 @@ async function scrapeCompetitor(
           await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
           await page.waitForTimeout(2000);
           pageContent = await page.content();
+          fetchMethod = 'playwright';
+          console.log(`[SCRAPER] ✅ Successfully fetched ${pageContent.length} chars via Playwright`);
         } finally {
           await page.close();
         }
+      } else {
+        console.log(`[SCRAPER] ❌ No browser instance available for Playwright fallback`);
       }
     }
-    
+
     if (!pageContent) {
-      console.warn(`[SCRAPER] No content retrieved for ${institution}`);
+      console.warn(`[SCRAPER] ❌ No content retrieved for ${institution} - returning empty result`);
       return result;
     }
+
+    console.log(`[SCRAPER] Processing content for ${institution} (method: ${fetchMethod})...`);
     
     // Use institution-specific scraping
+    console.log(`[SCRAPER] Extracting data from page content...`);
     const scrapedData = scrapeByInstitution(institution, pageContent);
-    
+
+    console.log(`[SCRAPER] Raw extraction results:`, {
+      degreeType: scrapedData.degreeType || '❌ NULL',
+      durationText: scrapedData.durationText || '❌ NULL',
+      costPerCredit: scrapedData.costPerCredit || '❌ NULL',
+      totalTuition: scrapedData.totalTuition || '❌ NULL',
+      deliveryMode: scrapedData.deliveryMode || '❌ NULL',
+      curriculumHighlights: scrapedData.curriculumHighlights ? '✅ Found' : '❌ NULL'
+    });
+
     // Map scraped data to result object
     result.degreeType = scrapedData.degreeType;
     result.programDuration = scrapedData.durationText;
@@ -358,8 +381,17 @@ async function scrapeCompetitor(
     result.deliveryMode = scrapedData.deliveryMode;
     result.curriculumHighlights = scrapedData.curriculumHighlights;
     result.accreditation = scrapedData.curriculumHighlights ? "Regionally Accredited" : null;
-    
-    console.log(`[SCRAPER] ✅ Successfully scraped ${institution}`);
+
+    const successCount = [
+      result.degreeType,
+      result.programDuration,
+      result.costPerCreditHour,
+      result.totalTuition,
+      result.deliveryMode,
+      result.curriculumHighlights
+    ].filter(Boolean).length;
+
+    console.log(`[SCRAPER] ✅ Scraping complete for ${institution} - extracted ${successCount}/6 fields`);
     console.log(`[SCRAPER] SCRAPE RESULT ${institution}:`, {
       degreeType: result.degreeType,
       durationText: result.programDuration,
