@@ -28,15 +28,6 @@
   font-size: 15px;
 }
 
-/* sidebar column */
-.side-nav {
-  width: 260px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 /* main content column */
 .main-content {
   flex: 1;
@@ -298,4 +289,102 @@
   border-bottom: 1px solid #e5e7eb;
   padding-bottom: 8px;
   margin-bottom: 16px;
+}
+
+/* ====== BURGER MENU AND COLLAPSIBLE SIDEBAR ====== */
+
+/* Burger menu button */
+.burger-menu {
+  position: fixed;
+  top: 70px;
+  left: 16px;
+  z-index: 1000;
+  background-color: #ffffff;
+  border: 1px solid #dfe3eb;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.burger-menu:hover {
+  background-color: #f8fafc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.burger-menu:active {
+  transform: scale(0.95);
+}
+
+/* Burger icon - three horizontal lines */
+.burger-icon {
+  width: 20px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.burger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #1e293b;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Sidebar - hidden by default, slides out when open */
+.side-nav {
+  position: fixed;
+  top: 70px;
+  left: -280px; /* Hidden off-screen by default */
+  width: 260px;
+  height: calc(100vh - 70px);
+  background-color: #f8fafc;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  transition: left 0.3s ease;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0);
+  overflow-y: auto;
+}
+
+/* Open sidebar state - slides in from left */
+.side-nav.open {
+  left: 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Close button in sidebar */
+.close-sidebar-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #ffffff;
+  border: 1px solid #dfe3eb;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #64748b;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.close-sidebar-btn:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.close-sidebar-btn:active {
+  transform: scale(0.95);
 }

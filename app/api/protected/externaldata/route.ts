@@ -32,16 +32,25 @@ export async function POST(request: NextRequest) {
       const competitor = internalCompetitors[i];
       console.log(`[API] Processing ${i + 1}/${internalCompetitors.length}: ${competitor.Institution}`);
       
-      // Look up URL in urlMapping.json
-      const competitorUrl = findUrlForCompetitor(competitor.Institution, competitor.Program);
-      console.log(`[API] Enriching competitor: ${competitor.Institution}, URL: ${competitorUrl || 'NO URL'}`);
-      
+      // Look up URLs in urlMapping.json
+      const competitorUrls = findUrlForCompetitor(competitor.Institution, competitor.Program);
+      const hasUrl = competitorUrls && (competitorUrls.url || competitorUrls.costUrl);
+      console.log(`[API] Enriching competitor: ${competitor.Institution}`);
+      if (competitorUrls?.url) console.log(`[API]   Program URL: ${competitorUrls.url}`);
+      if (competitorUrls?.costUrl) console.log(`[API]   Cost URL: ${competitorUrls.costUrl}`);
+      if (!hasUrl) console.log(`[API]   NO URLs found`);
+
       let scrapedData = null;
-      
-      if (competitorUrl) {
+
+      if (hasUrl) {
         try {
           console.log(`[API] 🔍 Scraping ${competitor.Institution}...`);
-          scrapedData = await scrapeSingleCompetitor(competitor.Institution, competitor.Program, competitorUrl);
+          scrapedData = await scrapeSingleCompetitor(
+            competitor.Institution,
+            competitor.Program,
+            competitorUrls!.url,
+            competitorUrls!.costUrl
+          );
           
           // Required console.log for scrape results
           console.log("SCRAPE RESULT", competitor.Institution, {
@@ -93,7 +102,7 @@ export async function POST(request: NextRequest) {
       });
       
       // Small delay between competitors to be polite
-      if (competitorUrl && i < internalCompetitors.length - 1) {
+      if (hasUrl && i < internalCompetitors.length - 1) {
         console.log('[API] Waiting 1 second before next competitor...');
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
@@ -161,19 +170,19 @@ export async function GET() {
   // Test that we can read the CSV and URL mappings
   try {
     const competitors = getAllCompetitorsFromCsv();
-    const harvardUrl = findUrlForCompetitor("Harvard Graduate School of Education", "Education Policy");
-    
+    const harvardUrls = findUrlForCompetitor("Harvard Graduate School of Education", "Education Policy");
+
     console.log('[API] CSV test: Found', competitors.length, 'competitors');
-    console.log('[API] Harvard URL test:', harvardUrl);
-    
+    console.log('[API] Harvard URLs test:', harvardUrls);
+
     return NextResponse.json(
-      { 
+      {
         message: 'External data API endpoint. Use POST to trigger scraping and data merge.',
         methods: ['POST'],
-        description: 'Per-competitor scraping with URL lookup from urlMapping.json',
+        description: 'Per-competitor scraping with dual-URL support (program URL + cost URL) from urlMapping.json',
         status: 'ready',
         csvCompetitors: competitors.length,
-        harvardUrlFound: !!harvardUrl
+        harvardUrlsFound: harvardUrls ? { url: harvardUrls.url, costUrl: harvardUrls.costUrl } : null
       }
     );
   } catch (error) {

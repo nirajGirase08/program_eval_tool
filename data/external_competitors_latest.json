@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "generatedAt": "2026-01-19T08:33:08.003Z",
+    "totalRecords": 3,
+    "recordsWithScrapedData": 3,
+    "description": "Merged competitor data combining internal analytics with scraped program information"
+  },
+  "competitors": [
+    {
+      "Program": "Education Policy",
+      "cip_codes_used": "13.0601, 44.0502",
+      "Institution": "Harvard Graduate School of Education",
+      "app_percentile": "94%",
+      "admissibility_percentile": "100%",
+      "win_percentile": "69%",
+      "overall_percentile": "88%",
+      "degreeType": "Ed.M.",
+      "programDuration": "1 year",
+      "costPerCreditHour": null,
+      "totalTuition": "$52,872",
+      "deliveryMode": "On-campus",
+      "curriculumHighlights": "Provides you with a deep understanding of what works in education and how to leverage policy to generate solutions.",
+      "accreditation": "Regionally Accredited",
+      "sourceUrl": "https://www.gse.harvard.edu/degrees/masters/program/epa",
+      "lastScraped": "2026-01-19T08:32:03.096Z"
+    },
+    {
+      "Program": "Education Policy",
+      "cip_codes_used": "13.0601, 44.0502",
+      "Institution": "Stanford University",
+      "app_percentile": "75%",
+      "admissibility_percentile": "75%",
+      "win_percentile": "75%",
+      "overall_percentile": "75%",
+      "degreeType": "M.A.",
+      "programDuration": "Full-time",
+      "costPerCreditHour": null,
+      "totalTuition": null,
+      "deliveryMode": null,
+      "curriculumHighlights": "coursesthe master's projectgraduation reviewstudents are responsible to meet the university and school requirements described below throughout their program of study. each student ensures that he or s",
+      "accreditation": "Regionally Accredited",
+      "sourceUrl": "https://ed.stanford.edu/academics/masters-handbook/degree-requirements",
+      "lastScraped": "2026-01-19T08:32:29.897Z"
+    },
+    {
+      "Program": "Education Policy",
+      "cip_codes_used": "13.0601, 44.0502",
+      "Institution": "University of Chicago",
+      "app_percentile": "25%",
+      "admissibility_percentile": "63%",
+      "win_percentile": "100%",
+      "overall_percentile": "63%",
+      "degreeType": "M.A.",
+      "programDuration": null,
+      "costPerCreditHour": null,
+      "totalTuition": null,
+      "deliveryMode": "Online",
+      "curriculumHighlights": "Academics\n          \n          \n            Degree Programs Overview\n          \n        \n          \n            \n            Academics\n          \n          \n            Design Your Path Overview\n     ...",
+      "accreditation": "Regionally Accredited",
+      "sourceUrl": "https://harris.uchicago.edu/academics/degrees/master-public-policy-mpp",
+      "lastScraped": "2026-01-19T08:32:33.387Z"
+    }
+  ]
+}

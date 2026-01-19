@@ -7,8 +7,9 @@ export type AnyRow = Record<string, string>;
 export function findCsvPath(): string {
   const dir = path.join(process.cwd(), "data");
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
-  const csv = files.find(f => f.toLowerCase().endsWith(".csv"));
-  if (!csv) throw new Error("No CSV found in /data");
+  // Always use pilot_competitor_list.csv as the internal data source
+  const csv = files.find(f => f === "pilot_competitor_list.csv");
+  if (!csv) throw new Error("pilot_competitor_list.csv not found in /data");
   return path.join(dir, csv);
 }
 

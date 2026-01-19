@@ -6,6 +6,10 @@ const toNum = (v: string) => {
   return Number.isFinite(n) ? n : 0;
 };
 
+// Force dynamic rendering - disable all caching for this route
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(req: Request) {
   try {
     const url = new URL(req.url);
@@ -27,7 +31,13 @@ export async function GET(req: Request) {
         overallPercentile: toNum(getField(r, "overall_percentile"))
       }));
 
-    return NextResponse.json(filtered);
+    return NextResponse.json(filtered, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+      }
+    });
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
