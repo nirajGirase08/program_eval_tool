@@ -1,3 +1,389 @@
+/* ====== Global layout + theme ====== */
+
+:root {
+  --brand-primary: #264f9e;        /* deep university blue */
+  --brand-primary-soft: #f3f6ff;
+  --brand-accent: #7c3aed;         /* purple accent */
+  --brand-accent-soft: #f5ebff;
+  --brand-success: #22c55e;
+  --bg-page: #f5f5fb;
+  --bg-card: #ffffff;
+  --border-subtle: #e4e4f0;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --transition-fast: 0.18s ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top left, #eef1ff 0, #f7f7fb 40%, #f5f5fb 100%);
+}
+
+/* ====== Top app header ====== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0.85rem 2.6rem;
+  background: linear-gradient(to right, #23408f, #2d4fab);
+  color: #f9fafb;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.app-header .pilot-tag {
+  margin-left: 0.5rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.14);
+  color: #e5e7eb;
+}
+
+/* ====== Main layout ====== */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  padding: 1.75rem 2.6rem 2.3rem;
+  gap: 1.75rem;
+}
+
+/* ====== Side navigation ====== */
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-xl);
+  padding: 1.1rem 0.9rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.side-card {
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 0.75rem 0.85rem;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: left;
+}
+
+.side-card:hover {
+  background: #f5f3ff;
+  border-color: #e4ddff;
+}
+
+.side-card.active {
+  border-color: var(--brand-accent);
+  background: linear-gradient(135deg, #f5ebff, #eef2ff);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.25);
+}
+
+.side-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: var(--brand-primary);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.side-card.active .side-card-icon {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.side-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.side-card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.side-card-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ====== Main content cards ====== */
+
+.main-content {
+  min-height: 520px;
+}
+
+.view-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem 1.55rem 1.6rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.view-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.view-card__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.view-card__subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.view-card__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ====== Buttons ====== */
+
+.small-btn {
+  border-radius: 999px;
+  padding: 0.48rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 4px 10px rgba(148, 163, 184, 0.15);
+  transition: var(--transition-fast);
+}
+
+.small-btn:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+.small-btn.primary {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-color: transparent;
+  color: #f9fafb;
+}
+
+.small-btn.primary:hover {
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ====== Tables (Phase 1 & 2) ====== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.table thead tr {
+  background: #f4f4ff;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.table th {
+  font-weight: 600;
+  text-align: left;
+  color: #4b5563;
+  font-size: 0.8rem;
+}
+
+.table tbody tr:hover {
+  background: #faf5ff;
+}
+
+/* ====== AI Report (Phase 3) ====== */
+
+.ai-report-card {
+  background: var(--bg-card);
+}
+
+.ai-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.7rem 0 0.65rem;
+  color: #111827;
+}
+
+/* metric tiles row */
+.ai-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.ai-metric-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 25px rgba(148, 163, 184, 0.18);
+}
+
+.ai-metric-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.ai-metric-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.ai-metric-caption {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* AI-generated analysis sections */
+
+.ai-sections {
+  margin-top: 0.4rem;
+}
+
+/* 3 cards side-by-side */
+.ai-analysis-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ai-section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.9rem 1.05rem 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 25px rgba(148, 163, 184, 0.18);
+}
+
+.ai-section-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.ai-section-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ai-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+/* bullets inside AI boxes */
+.ai-bullet-list {
+  padding-left: 1.1rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.ai-bullet-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* errors */
+.ai-error-banner {
+  margin-bottom: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  font-size: 0.8rem;
+}
+
+/* ====== Responsive tweaks ====== */
+
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    padding: 1.4rem;
+  }
+  .ai-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-analysis-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+
+
+
+
+
+
 /* overall 2-column layout: sidebar + content */
 .main-layout {
   display: flex;
@@ -298,4 +684,535 @@
   border-bottom: 1px solid #e5e7eb;
   padding-bottom: 8px;
   margin-bottom: 16px;
+}
+
+
+
+/* ---------- Global page background + font ---------- */
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f5f5f7; /* light grey like Majk */
+  color: #111827;
+}
+
+/* ---------- Top blue bar ---------- */
+
+.app-header {
+  background: #1d4ed8; /* blue bar */
+  color: #ffffff;
+  padding: 0.9rem 1.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.app-header .pilot-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* ---------- Main layout ---------- */
+
+.main-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem 1.8rem 2rem;
+}
+
+/* ---------- Left side nav ---------- */
+
+.side-nav {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.side-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 0.8rem 0.9rem;
+  background: #ffffff;
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.side-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: #eef2ff;
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.side-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.side-card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.side-card-desc {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.side-card.active {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25),
+    0 12px 20px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+/* ---------- Right content area ---------- */
+
+.main-content {
+  flex: 1;
+}
+
+/* Shared card shell for all phases */
+.view-card {
+  background: #f9fafb;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.06);
+  padding: 1.2rem 1.5rem 1.4rem;
+}
+
+/* Header inside each card */
+.view-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.view-card__title {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.view-card__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.small-btn {
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.15s ease, box-shadow 0.15s ease,
+    transform 0.1s ease, border-color 0.15s ease;
+}
+
+.small-btn.primary {
+  background: #7c3aed; /* purple */
+  border-color: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 12px 20px rgba(124, 58, 237, 0.25);
+}
+
+.small-btn.primary:hover:enabled {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  transform: translateY(-0.5px);
+}
+
+.small-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ================================================
+   Phase 3 – AI Competitor Report
+   ================================================ */
+
+.ai-report-card {
+  /* use the same base as view-card; extra spacing */
+}
+
+/* Top metrics row */
+.ai-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.ai-metric-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: 0 12px 20px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ai-metric-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.ai-metric-value {
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: #111827;
+}
+
+.ai-metric-caption {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+/* “AI-Generated Analysis” area */
+
+.ai-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ai-sections-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Individual text cards */
+.ai-section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 12px 20px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.ai-section-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Text inside sections – make it look like bullets block */
+.ai-report-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+/* Error banner for API failures */
+.ai-error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  color: #991b1b;
+  font-size: 0.88rem;
+}
+/* small section headings like in Majk: "Quick Metrics Summary", "AI-Generated Analysis" */
+.ai-heading {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+/* header row inside the AI cards */
+.ai-section-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+/* tiny purple "AI" pill */
+.ai-pill {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #f5f3ff;
+  color: #7c3aed;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+/* White cards for AI sections (already similar, but make sure they look like Majk) */
+.ai-section-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* Title + AI pill row (we already added, but repeat for clarity) */
+.ai-section-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.ai-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Bullet list styling inside each card */
+.ai-bullet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;              /* we’ll draw bullets manually */
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #111827;
+}
+
+/* Each line as its own row with a soft separator, like “invisible line” */
+.ai-bullet-list li {
+  position: relative;
+  padding-left: 1.1rem;          /* space for the bullet dot */
+}
+
+/* bullet dot */
+.ai-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font-size: 0.8rem;
+  color: #7c3aed;                /* soft purple dot like prototype */
+}
+
+/* subtle divider between rows */
+.ai-bullet-list li + li {
+  margin-top: 0.4rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #f3f4f6; /* light gray “invisible” line */
+}
+/* 3 cards side-by-side */
+.ai-analysis-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; /* spacing between cards */
+  margin-top: 1.2rem;
+}
+
+/* Card style */
+.ai-section-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  padding: 1.2rem 1.3rem;
+  border: 1px solid #e5e7eb;
+  height: 100%;
+}
+
+/* Title + AI pill */
+.ai-section-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.ai-section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* List inside each card */
+.ai-bullet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #111827;
+}
+
+.ai-bullet-list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.ai-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  color: #7c3aed; /* purple bullet */
+}
+
+/* subtle separator line */
+.ai-bullet-list li + li {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #f3f4f6;
+}
+.comparison-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.comparison-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison-table th {
+  text-align: left;
+  padding: 12px;
+  background: #f8f9fb;
+  color: #444;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.comparison-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.comparison-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Delivery Mode Tags */
+.tag {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+}
+
+.tag.online {
+  background: #4cd964;
+}
+
+.tag.hybrid {
+  background: #6a5acd;
+}
+
+.tag.on-campus {
+  background: #4a90e2;
+}
+/* Enable horizontal scroll ONLY for the table container */
+.external-data-view .card-body {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on Mac/iPhone */
+}
+
+/* Optional: prevent text from breaking weirdly */
+.external-data-view table {
+  min-width: 1200px; /* Ensures columns stay readable */
+}
+
+/* Make Curriculum column not squish */
+.external-data-view td:last-child {
+  max-width: 400px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.last-updated{
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+}
+
+/* ✅ horizontal scroll */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Program + links styling */
+.program-name {
+  font-weight: 600;
+}
+
+.program-links {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.source-link {
+  font-size: 12px;
+  color: #4f46e5;
+  text-decoration: underline;
+  width: fit-content;
+}
+
+.source-link:hover {
+  color: #3730a3;
+}
+
+/* highlights */
+.highlights-cell {
+  max-width: 320px;
+  white-space: pre-wrap;
+  line-height: 1.35;
 }

@@ -3,6 +3,7 @@ import { useState } from "react";
 import SideNav, { ViewMode } from "../components/SideNav";
 import InternalCsvView from "../components/InternalCsvView";
 import ExternalDataView from "../components/ExternalDataView";
+import AIReportView from "../components/AIReportView"; // 👈 NEW
 
 export default function Page() {
   const [currentView, setCurrentView] = useState<ViewMode>("internal");
@@ -18,7 +19,9 @@ export default function Page() {
       <div className="main-layout">
         <SideNav currentView={currentView} onViewChange={setCurrentView} />
         <div className="main-content">
-          {currentView === "internal" ? <InternalCsvView /> : <ExternalDataView />}
+          {currentView === "internal" && <InternalCsvView />}
+          {currentView === "external" && <ExternalDataView />}
+          {currentView === "ai" && <AIReportView />}{/* 👈 Phase 3 */}
         </div>
       </div>
     </>

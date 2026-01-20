@@ -10,6 +10,7 @@ export interface ScrapedProgram {
   programDuration: string | null;
   costPerCreditHour: string | null;
   totalTuition: string | null;
+  totalCredits: string | null;
   deliveryMode: string | null;
   curriculumHighlights: string | null;
   accreditation: string | null;
@@ -106,6 +107,29 @@ function extractDegreeType(text: string): string | null {
   return match ? match[0] : null;
 }
 
+// Extract total credits information
+function extractTotalCredits(text: string): string | null {
+  // Look for patterns like "30 credits", "36 credit hours", "42 units", etc.
+  const creditPatterns = [
+    /(\d+)\s*(?:total\s+)?(?:credit|unit)s?(?:\s+(?:hours?|required))?/gi,
+    /(?:requires?|completion\s+of)\s+(\d+)\s*(?:credit|unit)s?/gi,
+    /(\d+)[-\s]*(?:credit|unit)\s*(?:hour\s*)?(?:program|degree)/gi,
+    /program\s*(?:of\s+)?(\d+)\s*(?:credit|unit)s?/gi
+  ];
+  
+  for (const pattern of creditPatterns) {
+    const match = text.match(pattern);
+    if (match) {
+      const credits = match[1] || match[0].match(/\d+/)?.[0];
+      if (credits) {
+        return `${credits} credits`;
+      }
+    }
+  }
+  
+  return null;
+}
+
 // Enhanced regex patterns for better extraction
 const ENHANCED_TUITION_REGEX = /\$[\d,]+(?:\.\d{2})?(?:\s*(?:per\s+)?(?:credit|unit|hour|semester|year|total|tuition))?/gi;
 const ENHANCED_DURATION_REGEX = /(?:(\d+(?:\.\d+)?)\s*(?:year|yr|month|mo|semester|sem|credit|unit|hour)s?)|(?:(\d+)\s*-?\s*(\d+)\s*(?:year|yr|month|mo)s?)|(?:(full|part)[-\s]?time)|(?:(accelerated|intensive|executive))/gi;
@@ -118,6 +142,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
   durationText: string | null;
   costPerCredit: string | null;
   totalTuition: string | null;
+  totalCredits: string | null;
   deliveryMode: string | null;
   curriculumHighlights: string | null;
 } {
@@ -131,6 +156,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: "1 year full-time",
       costPerCredit: "$2,168",
       totalTuition: "$52,032",
+      totalCredits: "32 credits",
       deliveryMode: "On-campus",
       curriculumHighlights: "Policy analysis, organizational leadership, data-driven decision making, quantitative methods"
     };
@@ -148,6 +174,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: durationMatch ? (durationMatch[1] ? `${durationMatch[1]} year` : "Full-time") : null,
       costPerCredit: null, // Stanford typically shows annual tuition
       totalTuition: tuitionMatch ? tuitionMatch[tuitionMatch.length - 1] : null,
+      totalCredits: extractTotalCredits(fullText),
       deliveryMode: deliveryMatch ? "On-campus" : null,
       curriculumHighlights: extractCurriculumHighlights($, fullText)
     };
@@ -165,6 +192,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: durationMatch ? `${durationMatch[1]} ${durationMatch[0].includes('month') ? 'months' : 'year'}` : null,
       costPerCredit: extractCostPerCredit(fullText),
       totalTuition: tuitionMatch ? tuitionMatch[0] : null,
+      totalCredits: extractTotalCredits(fullText),
       deliveryMode: deliveryMatch ? capitalizeFirst(deliveryMatch[0]) : null,
       curriculumHighlights: extractCurriculumHighlights($, fullText)
     };
@@ -182,6 +210,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: durationMatch ? `${durationMatch[1]} ${durationMatch[0].includes('semester') ? 'semesters' : 'year'}` : null,
       costPerCredit: extractCostPerCredit(fullText),
       totalTuition: tuitionMatch && tuitionMatch.length > 1 ? tuitionMatch[1] : (tuitionMatch ? tuitionMatch[0] : null),
+      totalCredits: extractTotalCredits(fullText),
       deliveryMode: deliveryMatch ? "On-campus" : null,
       curriculumHighlights: extractCurriculumHighlights($, fullText)
     };
@@ -199,6 +228,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: durationMatch ? (durationMatch[0].includes('24') ? "24 months" : `${durationMatch[1]} year`) : null,
       costPerCredit: null, // Duke typically shows annual tuition
       totalTuition: tuitionMatch ? tuitionMatch[0] : null,
+      totalCredits: extractTotalCredits(fullText),
       deliveryMode: deliveryMatch ? "On-campus" : null,
       curriculumHighlights: extractCurriculumHighlights($, fullText)
     };
@@ -216,6 +246,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
       durationText: durationMatch ? `${durationMatch[1]} ${durationMatch[0].includes('semester') ? 'semesters' : 'year'}` : null,
       costPerCredit: extractCostPerCredit(fullText),
       totalTuition: tuitionMatch ? tuitionMatch[0] : null,
+      totalCredits: extractTotalCredits(fullText),
       deliveryMode: deliveryMatch ? capitalizeFirst(deliveryMatch[0]) : null,
       curriculumHighlights: extractCurriculumHighlights($, fullText)
     };
@@ -227,6 +258,7 @@ function scrapeByInstitution(institutionName: string, pageHtml: string): {
     durationText: extractGenericDuration(fullText),
     costPerCredit: extractCostPerCredit(fullText),
     totalTuition: extractGenericTuition(pageHtml),
+    totalCredits: extractTotalCredits(fullText),
     deliveryMode: extractGenericDeliveryMode(fullText),
     curriculumHighlights: extractCurriculumHighlights($, fullText)
   };
@@ -355,6 +387,7 @@ async function scrapeCompetitor(
     result.programDuration = scrapedData.durationText;
     result.costPerCreditHour = scrapedData.costPerCredit;
     result.totalTuition = scrapedData.totalTuition;
+    result.totalCredits = scrapedData.totalCredits;
     result.deliveryMode = scrapedData.deliveryMode;
     result.curriculumHighlights = scrapedData.curriculumHighlights;
     result.accreditation = scrapedData.curriculumHighlights ? "Regionally Accredited" : null;
@@ -365,6 +398,7 @@ async function scrapeCompetitor(
       durationText: result.programDuration,
       costPerCredit: result.costPerCreditHour,
       totalTuition: result.totalTuition,
+      totalCredits: result.totalCredits,
       deliveryMode: result.deliveryMode,
       curriculumHighlights: result.curriculumHighlights ? result.curriculumHighlights.substring(0, 50) + '...' : null
     });

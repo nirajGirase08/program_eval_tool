@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "generatedAt": "2025-12-01T14:34:49.797Z",
+    "totalRecords": 2,
+    "recordsWithScrapedData": 2,
+    "description": "Merged competitor data combining internal analytics with scraped program information"
+  },
+  "competitors": [
+    {
+      "Program": "Education Policy",
+      "cip_codes_used": "13.0601, 44.0502",
+      "Institution": "Harvard Graduate School of Education",
+      "app_percentile": "94%",
+      "admissibility_percentile": "100%",
+      "win_percentile": "69%",
+      "overall_percentile": "88%",
+      "institutionOfficial": "Harvard Graduate School of Education",
+      "collegeName": "Harvard Graduate School of Education",
+      "programOfficialName": "Education Policy and Analysis",
+      "degreeType": "Master’s in Education (Ed.M.)",
+      "programDuration": "1 year, full-time",
+      "costPerCreditHour": null,
+      "totalTuition": "$62,244 total tuition",
+      "deliveryMode": "On-campus",
+      "totalCredits": "42 credits",
+      "curriculumHighlights": "Includes foundational courses How People Learn, Evidence, Equity and Opportunity, and Leading Change; research methods and policy courses; and a culminating Policy Analysis Exercise.",
+      "accreditation": null,
+      "programSourceUrl": "https://www.gse.harvard.edu/degrees/masters/program/epa",
+      "tuitionSourceUrl": "https://www.gse.harvard.edu/admissions-and-aid/tuition-and-costs",
+      "lastScraped": "2025-12-01T14:32:59.496Z"
+    },
+    {
+      "Program": "Higher Education Administration",
+      "cip_codes_used": "13.0406",
+      "Institution": "University of Tennessee [Knoxville]",
+      "app_percentile": "44%",
+      "admissibility_percentile": "75%",
+      "win_percentile": "100%",
+      "overall_percentile": "73%",
+      "institutionOfficial": "The University of Tennessee, Knoxville",
+      "collegeName": "College of Education, Health & Human Sciences",
+      "programOfficialName": "Higher Education Administration (MS)",
+      "degreeType": "Master of Science in Educational Administration (MS)",
+      "programDuration": "12-15 months",
+      "costPerCreditHour": "$744 in-state; $819 out-of-state per credit hour",
+      "totalTuition": null,
+      "deliveryMode": "Online",
+      "totalCredits": "30 hours",
+      "curriculumHighlights": "Core sequence in educational leadership; specialized focus on higher education administration, policy, and legal aspects; research concentration on evaluation and data use.",
+      "accreditation": null,
+      "programSourceUrl": "https://cehhs.utk.edu/elps/academic-programs/heam/higher-education-administration-ms/",
+      "tuitionSourceUrl": "https://volsonline.utk.edu/program/masters/education-administration-edam/",
+      "lastScraped": "2025-12-01T14:34:49.796Z"
+    }
+  ]
+}
